@@ -1,297 +1,344 @@
-# KINGS-GYM 🏋️
-# **Gym Management App** 🏋️
+<div align="center">
 
-## **About the App**
+<img src="assets/kings_logo.png" alt="KINGS GYM Logo" width="110" />
 
-This application is a **real-life project** developed specifically for a gym owner to manage all aspects of their gym business efficiently. The app is designed to handle memberships, trainers, sales, inventory, and finances, providing a complete solution tailored to the needs of a gym. 
+# KINGS GYM
 
-It also includes a separate, simplified version for trainers to ensure streamlined operations while maintaining data security.
+**Production Gym ERP & Trainer Workforce Management (WFM) Platform**
 
----
+A real-world, cross-platform Flutter application built for active gym operations with two isolated role-based workspaces (**Gym Owner** and **Trainer**) — uniting membership & QR attendance workflows, POS/inventory control, financial analytics, automated trainer payroll, and defense-in-depth RBAC security inside a redesigned dark-gold UI.
 
-<hr>
-<hr>
+<p>
+  <img src="https://img.shields.io/badge/Source-Private%20Production%20%7C%20Showcase-141311?style=for-the-badge&logo=github&logoColor=FFD700" alt="Private Production Source Showcase" />
+  <img src="https://img.shields.io/badge/Flutter-3.x%20%7C%20Material%203-02569B?style=for-the-badge&logo=flutter&logoColor=white" alt="Flutter 3.x" />
+  <img src="https://img.shields.io/badge/Dart-%5E3.5.1-0175C2?style=for-the-badge&logo=dart&logoColor=white" alt="Dart" />
+  <img src="https://img.shields.io/badge/State-BLoC%20%2F%20Cubit-7B1FA2?style=for-the-badge" alt="BLoC / Cubit" />
+  <img src="https://img.shields.io/badge/Backend-Firebase%20%2B%20Supabase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black" alt="Firebase and Supabase Storage" />
+  <img src="https://img.shields.io/badge/Tests-41%20Passing-3DD68C?style=for-the-badge" alt="41 Unit Tests Passing" />
+  <img src="https://img.shields.io/badge/L10n-Arabic%20RTL%20%26%20EN-FFD700?style=for-the-badge" alt="Arabic RTL and English" />
+</p>
 
-# Click Here  [See Snapshots](#snapshots-for-app) 🖱️
-<hr>
-<hr>
+<p>
+  <a href="#visual-ui-gallery">UI Gallery</a> •
+  <a href="#overview--engineering-scale">Overview</a> •
+  <a href="#dual-role-experience-owner-vs-trainer">Roles</a> •
+  <a href="#complete-feature-breakdown">Features</a> •
+  <a href="#engineering-case-study">Case Study</a> •
+  <a href="#system-architecture">Architecture</a> •
+  <a href="#security--rbac">Security</a> •
+  <a href="#testing">Testing</a> •
+  <a href="#contact">Contact</a>
+</p>
 
+<br />
 
-## **Features**
+<img src="screenshots/banner_showcase.png" alt="KINGS GYM ERP Showcase — Financial Analytics, Owner Dashboard, and Digital QR Card Designer" width="100%" />
 
-### **1. Gym Owner App**
-The gym owner's app includes full control over all operations:
+</div>
 
-#### **Membership Management**
-- Add, edit, and delete member profiles.
-- Track membership durations, renewal dates, and single-session attendees.
-- Assign categories to members (e.g., Gym + Cardio, Boxing).
-
-#### **Trainer Management**
-- Add trainers with details like photo, ID card, salary, and assigned categories.
-- Manage trainer contracts with durations (3, 6, or 12 months).
-- Track trainer salaries and their due dates.
-
-#### **Inventory Management**
-- Add, edit, or delete products from the inventory.
-- Real-time stock updates: Sales reduce inventory levels automatically.
-- Track all sold products with filtering options by year and month.
-
-#### **Sales Management**
-- Record product sales and associate them with inventory.
-- View detailed sales reports filtered by year and month.
-
-#### **Custom Categories**
-- Create, edit, and delete categories for members and trainers.
-- Newly added categories appear in member and trainer forms for easy assignment.
-
-#### **Financial Management**
-- Track all revenues from memberships, single-session attendees, and product sales.
-- Manage expenses like trainer salaries, rent, maintenance, and other monthly costs.
-- View monthly breakdowns of revenues vs. expenses with detailed reports.
-- Interactive charts for visual financial insights.
-
-#### **Search and Filters**
-- Search for members and trainers with advanced filters (e.g., member vs. trainer, male vs. female).
-
-#### **Authentication System**
-- Secure login with email verification.
-- Reset password functionality.
-- Role-based access control to differentiate between gym owners and trainers.
-
-#### **Additional Features**
-- **Splash Screen**: Engaging splash screen for initial app loading.
-- **Dark Theme**: Default dark mode for the entire app.
+> **Note for Recruiters & Reviewers:** Because **KINGS GYM** is an active commercial product deployed for real gym operations, the production source code repository is kept private. This public repository serves as the official **visual showcase, system architecture overview, and engineering case study**. Architecture walk-throughs and code samples are available upon request during interviews.
 
 ---
 
-### **2. Trainer App**
-The trainer app provides limited features for streamlined use:
-- **Add Members**: Simple form for adding new members to the system.
-- **Renew Subscriptions**: Update subscription durations for existing members.
-- **Sell Products**: Record product sales with automatic inventory adjustments.
+## Overview & Engineering Scale
+
+**KINGS GYM** started as a lightweight subscription tracker and was completely re-architected and redesigned into a full-scale **Gym ERP & Trainer Workforce Management (WFM)** platform. Every daily workflow — from scanning a member's QR pass at reception to closing a trainer's cash shift, calculating custom-cycle commissions, and generating Arabic/RTL PDF payslips — runs from a single Flutter codebase with strict **Owner / Trainer** isolation.
+
+| Metric | Production Fact |
+| :--- | :--- |
+| **Feature Modularity** | `39` modular feature packages under `lib/features/` + shared `lib/core/` infrastructure |
+| **Application Scope** | `94` dedicated screens/pages across `526` Dart files |
+| **RBAC Granularity** | `2` roles (`owner`, `trainer`) · `52` atomic permissions (`AppPermission`) + per-user `permissionsOverride` |
+| **Server-Side Security** | `351`-line explicit `firestore.rules` with zero catch-all owner wildcards |
+| **Build Environments** | `2` isolated flavors (`development` & `production`) installable side-by-side |
+| **Automated Testing** | `41` passing unit tests across `7` pure-domain test suites |
+| **Localization & Design** | Arabic RTL-first (`ar` / `en` via `intl`) · Material 3 dark-gold custom Design System |
 
 ---
 
-## **Technical Details**
+## Visual UI Gallery
 
-- **Frontend**: Built using Flutter for a smooth and responsive UI.
-- **Backend**: Firebase for secure and real-time data handling:
-  - **Firestore**: Database to store members, trainers, sales, and financial data.
-  - **Firebase Storage**: For storing trainer/member images and ID cards.
-  - **Firebase Authentication**: Handles login, email verification, and password reset.
-- **State Management**: BLoC/Cubit for predictable and maintainable state handling.
+Captured directly from the live redesigned application running on Android (RTL Arabic production interface).
 
----
+### Owner Operations & Analytics
 
-## **App Overview**
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="screenshots/01_owner_dashboard.png" alt="Owner Executive Dashboard" width="240" /><br />
+      <strong>Owner Executive Dashboard</strong><br />
+      <sub>Revenue banner, gender-split KPIs &amp; trainer counts</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="screenshots/02_quick_actions_radar.png" alt="Quick Actions and Subscription Expiry Radar" width="240" /><br />
+      <strong>Quick Actions &amp; Expiry Radar</strong><br />
+      <sub>RBAC-filtered actions &amp; Today/3d/7d/30d expiry alerts</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="screenshots/03_inventory_revenue_trend.png" alt="Inventory Valuation and Revenue Trend Chart" width="240" /><br />
+      <strong>Inventory &amp; Revenue Trend</strong><br />
+      <sub>Stock alerts, retail valuation &amp; interactive trend curve</sub>
+    </td>
+  </tr>
+</table>
 
-### **Gym Owner Version**
-- Designed to cover every aspect of gym management.
-- Provides full access to memberships, sales, inventory, and financial details.
-- Exclusive features ensure the owner can monitor and control all aspects of the business.
+### Financials, Workforce & Payroll
 
-### **Trainer Version**
-- Focused on essential tasks:
-  - Adding new members.
-  - Renewing memberships.
-  - Selling products.
-- Ensures privacy and security by limiting access to sensitive data.
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="screenshots/04_finance_analytics.png" alt="Financial Analytics and PDF Export" width="240" /><br />
+      <strong>Financial Analytics</strong><br />
+      <sub>Period filters, PDF export, revenue, expenses &amp; margin KPIs</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="screenshots/05_trainers_wfm.png" alt="Trainers Workforce Management Hub" width="240" /><br />
+      <strong>Trainers WFM Hub</strong><br />
+      <sub>Department metrics, collection totals &amp; payroll entry</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="screenshots/06_payroll_center.png" alt="Automated Payroll Center" width="240" /><br />
+      <strong>Payroll Center</strong><br />
+      <sub>Cycle progress, overdue alerts, advances &amp; batch generation</sub>
+    </td>
+  </tr>
+</table>
 
----
+### Digital QR Cards, Privacy & Configuration
 
-## **Screens and Functionalities**
-
-### **1. Members**
-- Add new members with subscription details.
-- Track subscription durations and renewal dates.
-- Filter by category, gender, or membership type.
-
-### **2. Trainers**
-- Add trainers with details like:
-  - Profile photo.
-  - National ID card.
-  - Contract duration and salary.
-  - Assigned categories.
-- Manage trainer contracts and salaries with detailed reports.
-
-### **3. Inventory**
-- Add, edit, and delete products.
-- Automatically reduce stock levels when products are sold.
-- Track all sold items with filters by date (year and month).
-
-### **4. Sales**
-- Record sales and link them to inventory.
-- View detailed sales reports with filtering options.
-- Understand monthly sales trends.
-
-### **5. Financial Overview**
-- Track revenues from memberships and product sales.
-- Track expenses like trainer salaries and monthly costs.
-- Detailed monthly reports with revenue vs. expense breakdowns.
-- Interactive charts for financial visualization.
-
-### **6. Categories**
-- Add, edit, and delete categories for trainers and members.
-- Use these categories across the app to organize trainers and members effectively.
-
-### **7. Search and Filters**
-- Advanced search for members and trainers.
-- Filter by type (member or trainer), gender, and more.
-
----
-
-## **How Data is Managed**
-
-- **Firestore**: All members, trainers, inventory, and sales data is stored securely.
-- **Firebase Storage**: Images (e.g., trainer/member photos and ID cards) are stored efficiently.
-- **Data Synchronization**: All changes reflect in real-time across connected features (e.g., sales affect inventory stock).
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="screenshots/07_qr_card_designer.png" alt="Digital QR Membership Card Designer" width="240" /><br />
+      <strong>Digital QR Card Designer</strong><br />
+      <sub>Live preview with 6 visual templates &amp; custom branding</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="screenshots/08_settings_stealth_mode.png" alt="Settings and Stealth Trainer Mode" width="240" /><br />
+      <strong>Settings &amp; Stealth Mode</strong><br />
+      <sub>One-tap Owner-to-Trainer UI masking for front-desk use</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="screenshots/09_app_settings.png" alt="App Settings Center" width="240" /><br />
+      <strong>System Control Center</strong><br />
+      <sub>Win celebration, WhatsApp templates, payments &amp; rebuild</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
-## **Notes**
-- The gym owner app includes complete control of all functionalities.
-- The trainer app has limited access to specific features to maintain privacy and security.
+## Dual-Role Experience: Owner vs. Trainer
+
+| Capability | Gym Owner (`HomeWithBottomNavBar`) | Trainer (`TrainerHome`) |
+| :--- | :--- | :--- |
+| **Navigation Shell** | `Home` · `Finance` · `Search` · `Settings` | `My Dashboard` · `Search` · `Notifications` · `My Account` |
+| **Members & Subscriptions** | Full CRUD, categories & plans, subscription freezing, Debts Center, expiry queues, archiving, legacy migration | Read members, add & renew subscriptions, walk-in sessions, QR check-in (**no deletion**) |
+| **Sales & Inventory** | Full stock CRUD, cost/retail valuation, low-stock alerts, movement ledger, full Sales History | Read-only stock, POS checkout with automatic commission attribution, **My Sales** view |
+| **Financial Analytics** | Full P&amp;L, revenue/expense breakdowns, charts, smart insights, overheads, PDF reports | **Strictly blocked** across UI, routes &amp; Firestore Security Rules |
+| **Workforce & Payroll** | Add/edit trainer wizards, account provisioning, shift cash-handover oversight, attendance console, full payroll/commissions/bonuses/advances/penalties/PDF payslips, tasks &amp; broadcasts | One-tap self check-in, own shift handover summary, read-only payslips/commissions/attendance, task status updates, announcements with read receipts |
+| **Security Controls** | **Stealth Trainer Mode**, immutable Audit Log, Payment Methods &amp; Card Templates, Analytics Rebuild, Account Kill-Switch | Profile photo upload, Biometric Login, real-time forced sign-out when account is disabled |
 
 ---
 
-## **Future Enhancements**
-- Add notifications for subscription and salary due dates.
-- Enable report export (PDF or Excel) for financial summaries.
-- Implement support for multiple gym branches.
+## Complete Feature Breakdown
 
+### Part A — Gym Owner Suite
 
-## Snapshots For App
+1. **Executive Dashboard & Daily Operations** — Real-time cockpit backed by `AnalyticsCubit` and pre-aggregated daily stats; configurable **Daily Revenue Win Celebration** banner with confetti (`off` / `daily` / `always`); gender-split KPIs; Subscription Expiry Radar (`Today`, `3d`, `7d`, `30d`); grouped RBAC-filtered Quick Actions; dedicated **Daily Summary**.
+2. **Member & Subscription Management** — Multi-category memberships and flexible plans; atomic sequential membership numbers via Firestore transactions (`metadata/counters`); duration-based and session-balance tracking; **Subscription Freezing**; **One-Session / Walk-in** logs; dedicated **Debts Center** for partial collections; expiry follow-up queues (**Today's Contacts**) with customizable WhatsApp templates and bulk actions; archiving and legacy migration utilities.
+3. **QR Attendance & Digital Membership Cards** — **6 visual card templates** (`Premium`, `Minimal`, `Modern`, `Horizontal`, `Portrait Official`, `Portrait Vibrant`) with cloud-synced branding & visibility settings; high-resolution offscreen rendering with gallery save (`gal`), direct WhatsApp sharing, and PDF printing; fast camera QR scanner (`mobile_scanner`) with debouncing, daily scan limits, expiry handling, and **Attendance Analytics**.
+4. **Trainer Workforce Management (WFM)** — Multi-step onboarding/edit wizards (profile photo, national ID, shift schedule & grace window); 5 employment lifecycle states (`active`, `suspended`, `vacation`, `resigned`, `terminated`); one-tap account provisioning with per-user `permissionsOverride`; **Shifts & Cash Handover Tracking** broken down by payment method (Cash, Visa, InstaPay, Wallets); **Attendance Console & Late Engine**; weighted `0–100` `PerformanceScorer` (Attendance 40%, Discipline 20%, Sales 25%, Renewals 15%), monthly achievement badges, Top Seller Leaderboard, task assignment, direct messaging, and **Announcements** with per-trainer read receipts.
+5. **Payroll, Commissions & Compensation Engine** — 3 compensation models (`Fixed Monthly`, `Per-Session`, `Percentage / Revenue Share`) with versioned `comp_plan` history; custom salary due-day billing cycles (`CommissionService.getCycleRange`, e.g., 12th-to-12th) with automated deduplication across sales, renewals & walk-ins; **Payroll Center & Board** managing base pay, commissions, bonuses, independent advances, and soft-voidable non-deletable penalties (`voided=true`); pure-Dart `SalaryCalculator`, payment states (`paid`, `partiallyPaid`, `overdue`, `unpaid`), local due-date reminder scheduling, and **Arabic/RTL PDF Payslips**.
+6. **POS & Inventory Control** — Product catalog tracking cost vs. retail margins, low-stock / out-of-stock alerts, movement ledger (`inventoryMovements`), instant POS checkout with atomic stock decrement, trainer sales attribution, commission recording, and filterable **Sales History**.
+7. **Financial Analytics, Reporting & System Governance** — Unified `FinanceQueryService` single-source-of-truth powering Home, Finance, and Daily Summary; full revenue vs. overhead P&amp;L (rent, maintenance, utilities, stock purchases, trainer payroll breakdown, misc.); interactive `fl_chart` charts & smart insights; exportable **Financial & Activity PDF Reports**; cloud-synced payment methods; **Stealth Trainer Mode**; immutable Activity Log; Biometric Login; FCM HTTP v1 push notifications with quiet hours & auto-cleanup; manual Analytics Rebuild; and an app-wide **SaaS License & Maintenance Gate** (`active`, `suspended`, `expired`, `maintenance`).
 
- # 📱 Screens 🎥
+### Part B — Trainer Workspace
 
-### Registration Module
-
-**Registration Screen:** Enables users to sign up with their email, phone number, and password.  
-**Phone Verification:** During registration, users verify their phone number using an OTP sent via Firebase.
-
-|  Login Screen | Register Screen | Verify Email |
-|---------|---------|---------|
-|![login](https://github.com/user-attachments/assets/07f1ae2a-c826-4bc6-8458-35880cd297b0)|![register](https://github.com/user-attachments/assets/90810714-a9a1-4791-b393-e4fd04967efe)|![send_verify](https://github.com/user-attachments/assets/50a057c0-20c8-416f-9928-af675b9bfa93)|
-
-
-### Home Module
-
-**Home Screen:** Displays a list of products with search and filter options.  
-**Real-time Updates:** Products are updated in real-time, eliminating the need for users to refresh the product list.
-
-|  Dashboard View | Search View |Account View |
-|---------|---------|---------|
-|![home](https://github.com/user-attachments/assets/7b5688f9-0632-49df-8d9f-27df093ebe13)|![search_filter](https://github.com/user-attachments/assets/49529828-e8cd-4658-b757-44cdb5286953)|![account_info](https://github.com/user-attachments/assets/58a76373-a6ea-4717-abe3-86c90ac42d08)|
-
-### Categories Screens For Members & Trainers
-The app includes two separate screens:  
-1. **Trainer Categories Screen**: Manage trainer categories with options to add, edit, and delete.  
-2. **Member Categories Screen**: Manage member categories for organizing memberships, with similar functionality.
-
-
-| Categories | Edit&Delete Category | 
-|---------|---------|
-|![categories](https://github.com/user-attachments/assets/e0e439cf-52f4-4ed7-8b14-95cb16896831)|![edit categories](https://github.com/user-attachments/assets/b1112cd9-1614-4e8b-a063-6b0b760a3a58)|
-
-
-
-
-### Members Module
-
-**Members:** Displays a list of Members , Edit Member , Delete Member , Show Member Details.  
-
-| Add Member View | Display Members For Selected Category | Renew Subscribtion |
-|---------|---------|---------|
-|![add_member](https://github.com/user-attachments/assets/59d97c58-b4a3-42cf-921f-c9ea76afc26d)|![عرض المشتركين](https://github.com/user-attachments/assets/89198af6-76a7-4411-a1b9-5ee2326bef12)|![تجديد اشتراك](https://github.com/user-attachments/assets/f3eb4aa2-aad7-4020-a654-2293f77060da)|
-
-
-
-|  Display Member Details | Edit Member | Delete Member |
-|---------|---------|---------|
-|![display details](https://github.com/user-attachments/assets/b3c9c87d-c755-45e0-97d5-66e40005e3f4)|![edit member](https://github.com/user-attachments/assets/9b89b349-a4fa-42f6-b57b-6cef88c11566)|![delete member](https://github.com/user-attachments/assets/881935f6-6618-4df8-8728-201a20a4ebce)|
-
-
-**One SessionMembers:** Displays a list of Members , Delete Member , Show Members.  
- **Filter by Date**: Choose a specific **month and year** to view Members Added during that period.  
-|  Add One Session Member | Show One Session Members| 
-|---------|---------|
-|![add_member](https://github.com/user-attachments/assets/14ea81a1-ec9f-48c9-8d6e-b8404a3786fe)|![show_delete_one_session](https://github.com/user-attachments/assets/2f866689-e17f-4b28-a43d-2f022ba70cb2)|
-
-
-
-### Trainers Module
-
-**Trainers:** Displays a list of Trainers , Edit Trainer , Delete Trainer , Show Trainer Details.  
-
-| Add Trainer View | Add Trainer View 2| Renew Contract |
-|---------|---------|---------|
-|![image1](https://github.com/user-attachments/assets/5691b5d5-1a2a-4eaa-8ea4-aa7cdbc7918b)|![image2](https://github.com/user-attachments/assets/e281cb89-00d5-4e72-85f6-63cf7f9d2f27)|![image2 (2)](https://github.com/user-attachments/assets/53a748ff-7860-48ff-afa2-d2595148c50a)|
-
-
-### **Upcoming Salaries & Contract Expirations Screen**
-
-Manage and track salaries and contract expiration dates with the following features:  
-1. **Upcoming Salaries**: Display a list of **upcoming salaries** for trainers within the next week.  
-2. **Expired or Expiring Contracts**: Show trainers whose contracts have expired or are about to expire within the next week.  
-3. **Trainer Salary History**: Click on any trainer's name to view all **upcoming salary dates** until the end of their contract.  
-
-|  Salaries & Contract Expirations Screen |Trainer Salary History| 
-|---------|---------|
-|![salaries](https://github.com/user-attachments/assets/475e4aec-83fc-4d3a-8cd5-a5de9eaa66b1)|![salary_history](https://github.com/user-attachments/assets/d2b657b6-ecbb-4e90-a59d-b374b5dd2a80)|
-
-
-
-### **Financial Screen**
-
-Manage and track all financials with the following features:  
-1. **Income & Expenses**: Filter and view **income** and **expenses** by **month** and **year**.  
-    - **Income**: Comes from **membership earnings**, **one-time session memberships**, and **sales**.  
-    - **Expenses**: Includes **trainer salaries**, **rent**, **maintenance**, and other service-related costs.  
-2. **Add Monthly Financial Values**: Each month, you can **add values** for financial services such as rent, maintenance, etc.  
-3. **Detailed Overview**: View **monthly income** and **expenses details** to have full control and understanding of financial activity.  
-4. **Graphical Representation**: A **chart** displays income and expenses for the selected month and year, giving a clear visual representation of the financial balance.  
-
-| Financial | Financial | Add&Edit Financial Values |
-|---------|---------|---------|
-|![financial1](https://github.com/user-attachments/assets/b34917c6-4ee6-408f-a0f6-0c7119f2d07c)|![financial2](https://github.com/user-attachments/assets/810ead9d-e0b6-456c-b742-8c9c53c7e6a2)|![add_values](https://github.com/user-attachments/assets/8a5f2c45-9cb2-403f-ae24-b9e0f72453cc)
-
-
-| Graphical Representation | Members Profit Details| 
-|---------|---------|
-|![graph](https://github.com/user-attachments/assets/c2e37f20-c457-4a6d-a44c-82e945c246f2)|![members_profits](https://github.com/user-attachments/assets/66a5c497-4fd1-4c2d-90c5-f56ae98e1373)|
-
-
-
-### **Stock Screen**
-
-Manage your inventory effortlessly with the ability to:  
-1. **Add Products**: Add new items to the inventory.  
-2. **Edit Products**: Update product details like name, price, or quantity.  
-3. **Delete Products**: Remove products that are no longer in stock.  
-
-All changes in the inventory automatically reflect in the **Sales Screen**, ensuring accurate stock tracking.
-
-| Show Stock | Add Product | Edit Product |
-|---------|---------|---------|
-|![show_stock](https://github.com/user-attachments/assets/70864415-8139-4325-80a0-6e61da10a39a)|![add_product](https://github.com/user-attachments/assets/0476f008-0905-4f43-85a2-157e2a5b33f5)|![edit_product](https://github.com/user-attachments/assets/d68c04a8-22de-4bb8-9e1b-86448034f7e2)|
-
-
-### **Sales Screen**
-
-Track and manage sales with these features:  
-1. **Sell Products**: Sell products and **automatically reduce stock** in the inventory.  
-2. **View Sold Products**: Display a list of all sold items with their details.  
-3. **Delete Sales Records**: Remove any sales entry if needed.  
-4. **Filter by Date**: Choose a specific **month and year** to view products sold during that period.  
-
-|  Sell Product | Show Products| 
-|---------|---------|
-|![sell_product](https://github.com/user-attachments/assets/019b3fc8-003b-4ea7-937a-b0730619a714)|![show_delete_selled_products](https://github.com/user-attachments/assets/c0326823-3f22-478b-a2cb-ae36211fb379)|
-
-
-
-
+- Isolated 4-tab floating navigation (`My Dashboard`, `Search`, `Notifications`, `My Account`) with zero access to gym financial totals.
+- Live shift header with one-tap **Self Check-in** (`AttendanceMethod.self`), instant lateness calculation, and active task preview.
+- **12-action operational grid**: Today's Shift Summary, Add Member, Renew Subscription, POS Sell Product, Walk-in Sessions, QR Scanner, QR Card Management, Announcements, My Tasks, My Payslips, My Sales & Commissions, and My Attendance.
+- Profile photo upload (compressed and stored in Supabase Storage), Biometric Login, and real-time Firestore listener forcing instant sign-out if the owner suspends the account.
 
 ---
 
+## Engineering Case Study
+
+Key real-world engineering challenges solved during the architecture overhaul:
+
+- **Firestore Read & Cost Optimization** — Replaced expensive full-collection dashboard scans with materialized daily financial aggregates (`finance_daily_aggregates`) and per-trainer aggregates (`trainer_aggregates`), paired with session-scoped caching in `FinanceQueryService` using targeted invalidation (`invalidateAggregates()` vs. `invalidateAll()`), lazy/paginated member loading, and startup fire-and-forget cloud config sync.
+- **Zero-Leakage 3-Layer RBAC & Real-Time Kill-Switch** — Enforced `52` atomic permissions identically across UI/route guards, cubit/domain ownership checks, and `351` lines of explicit Cloud Firestore Security Rules — plus a live snapshot listener (`Session._watchAccountStatus`) that revokes active trainer sessions immediately upon suspension.
+- **Custom Due-Day Payroll & Commission Deduplication** — Engineered pure-Dart cycle boundary calculation (`CommissionService.getCycleRange`) so trainers paid on non-calendar cycles (e.g., 12th-to-12th) receive accurate commissions without double-counting renewals, sales, or walk-in sessions, backed by automated regression tests.
+- **Hybrid Cloud Storage Migration (Firebase → Supabase)** — Decoupled all media operations behind an abstract `StorageRepository` powered by `SupabaseStorageService` and client-side `ImageCompressor` (`flutter_image_compress`), eliminating legacy Storage dependencies with zero hardcoded keys (`--dart-define`).
+- **Offscreen QR Card Rendering & Multi-Channel Delivery** — Built a 6-template customizable card engine that renders widgets offscreen to crisp PNGs and PDFs for instant gallery saving, WhatsApp dispatch, and front-desk printing.
+
+---
+
+## System Architecture
+
+```mermaid
+graph TB
+    subgraph Presentation["Presentation Layer"]
+        OwnerShell["Owner Shell (HomeWithBottomNavBar)"]
+        TrainerShell["Trainer Shell (TrainerHome)"]
+        DesignSystem["Custom Design System & Animated KPIs"]
+    end
+
+    subgraph StateDI["State, Routing & DI Layer"]
+        BlocCubit["BLoC / Cubit State Management"]
+        GetItDI["GetIt Service Locator"]
+        RouterGuard["AppRouter + PermissionGuard"]
+    end
+
+    subgraph Domain["Core Domain Engines (Pure Dart)"]
+        RBAC["RBAC Session & RolePermissions"]
+        FinanceEngine["FinanceQueryService"]
+        PayrollEngine["SalaryCalculator & CommissionService"]
+        PerfEngine["PerformanceScorer & Late Engine"]
+    end
+
+    subgraph DataCloud["Data, Security & Cloud Layer"]
+        Firestore["Cloud Firestore + 351-line Security Rules"]
+        Auth["Firebase Auth + Google Sign-In"]
+        FCM["FCM HTTP v1 + Local Notifications"]
+        Supabase["Supabase Storage + ImageCompressor"]
+        SecureLocal["Secure Storage + Local Auth (Biometrics)"]
+    end
+
+    OwnerShell --> DesignSystem
+    TrainerShell --> DesignSystem
+    OwnerShell --> BlocCubit
+    TrainerShell --> BlocCubit
+    BlocCubit --> RouterGuard
+    BlocCubit --> GetItDI
+    GetItDI --> RBAC
+    GetItDI --> FinanceEngine
+    GetItDI --> PayrollEngine
+    GetItDI --> PerfEngine
+    FinanceEngine --> Firestore
+    PayrollEngine --> Firestore
+    PerfEngine --> Firestore
+    RBAC --> Auth
+    RBAC --> Firestore
+    GetItDI --> Supabase
+    GetItDI --> FCM
+    GetItDI --> SecureLocal
+```
+
+<details>
+<summary><strong>Private Source Module Map (39 Features + Core Infrastructure)</strong></summary>
+
+```text
+lib/
+├── core/
+│   ├── auth/                  # Session singleton, PermissionGuard, post-login router
+│   ├── design/                # Design tokens, Gym* kit, custom animated KPI library
+│   ├── finance/               # FinanceQueryService, period results, salary breakdown
+│   ├── permissions/           # AppRole, AppPermission (52 keys), RolePermissions matrix
+│   ├── storage/               # StorageRepository, SupabaseStorageService, ImageCompressor
+│   └── utils/                 # DI (get_it), routing, theme, FCM push, services
+└── features/                  # 39 modular feature packages
+    ├── account/               ├── activity_log/          ├── announcements/
+    ├── app_settings/          ├── archive/               ├── attendance/
+    ├── backup/                ├── biometric_auth/        ├── categories/
+    ├── close_contract/        ├── close_subscription/    ├── communication/
+    ├── daily_summary/         ├── finance/               ├── financial/
+    ├── home/                  ├── inventory/             ├── license/
+    ├── loyalty/               ├── members/               ├── membership/
+    ├── notifications/         ├── one_session_members/   ├── payments/
+    ├── registration/          ├── reports/               ├── sales/
+    ├── scheduled_digests/     ├── search/                ├── splash_screen/
+    ├── trainer_attendance/    ├── trainer_commission/    ├── trainer_dashboard/
+    ├── trainer_payroll/       ├── trainer_penalties/     ├── trainer_shifts/
+    ├── trainer_tasks/         ├── trainers/              └── whatsapp_templates/
+```
+
+</details>
+
+---
+
+## Security & RBAC
+
+- **Anti-Privilege-Escalation**: Users can edit profile fields in `users/{uid}` without altering `role`, `trainerId`, `status`, or `permissionsOverride`.
+- **Strict Financial Isolation**: Trainers are denied read/write access on `analytics`, `finance_daily_aggregates`, `financials`, `financial_records`, `Finances`, `payments`, `payroll_analytics`, and `scheduled_digests`.
+- **Immutable Audit Trail**: `activity_logs` is append-only (`update: false`, `delete: false` even for owners) with `actorId` verification to prevent spoofing.
+- **Soft-Void Penalties**: `trainer_penalties` cannot be deleted (`delete: false`); reversals use `voided=true` for full accountability.
+- **OS-Backed Biometric Login**: Credentials stored via `flutter_secure_storage` and unlocked through `local_auth`.
+- **Multi-Flavor Isolation**: Separate `development` (`kings-gym1-dev`) and `production` (`kings-gym1`) Firebase projects, application IDs, and FCM service accounts.
+
+---
+
+## Custom Dark-Gold Design System
+
+- **Palette**: Obsidian canvas (`#1C1B1B`), elevated surfaces (`#232222` / `#2E2E2E`), subtle translucent borders (`8%` white stroke), Royal Gold accent (`#FFD700`), and semantic tones (`#3DD68C` success · `#FFB020` warning · `#F4503B` danger · `#4C9AFF` info).
+- **Reusable Core Kit (`lib/core/design/`)**: `GymSpacing`, `GymRadius`, `GymColors`, `GymCard`, `GymChip`, `GymBottomSheet`, `GymSearchField`, `GymSectionHeader`, `GymStatCard`, `GymWarningBanner`, and `GymStates`.
+- **Animated KPI Library (`lib/core/design/kpi/`)**: `AnimatedKpiCard`, `AnimatedCounter`, custom-painted `SparklinePainter` / `SparklineWidget`, `TrendBadge`, `StatisticIcon`, `KpiSkeletonLoader`, and `KpiEmptyState`.
+- **Typography & Motion**: Arabic RTL-first UI pairing `Cairo`, `Satoshi`, and `Noto Sans Arabic` (`google_fonts`), responsive scaling via `flutter_screenutil`, staggered entrances (`animate_do`), custom `_TabReveal` transitions inside floating `IndexedStack` nav bars, `Lottie`, shimmer loaders, and `ConfettiOverlay`.
+
+---
+
+## Tech Stack
+
+| Category | Packages & Services |
+| :--- | :--- |
+| **Framework & Language** | Flutter (Material 3), Dart (`^3.5.1`) |
+| **State Management & DI** | `flutter_bloc`, `hydrated_bloc`, `equatable`, `get_it`, `dartz` |
+| **Backend & Cloud** | `firebase_core`, `firebase_auth`, `google_sign_in`, `cloud_firestore`, `supabase_flutter` |
+| **Notifications & Scheduling** | `firebase_messaging` (FCM HTTP v1 via `googleapis_auth`), `flutter_local_notifications`, `timezone`, `flutter_timezone` |
+| **QR, Media & Documents** | `qr_flutter`, `mobile_scanner`, `pdf`, `printing`, `image_picker`, `flutter_image_compress`, `cached_network_image`, `gal`, `share_plus` |
+| **Security & Persistence** | `local_auth`, `flutter_secure_storage`, `shared_preferences`, `internet_connection_checker` |
+| **UI, Charts & Motion** | `fl_chart`, `percent_indicator`, `flutter_screenutil`, `animate_do`, `lottie`, `shimmer`, `google_fonts`, `flutter_svg`, `just_audio`, `intl`, `jiffy`, `url_launcher` |
+
+---
+
+## Testing
+
+All **41 unit tests** pass across **7 pure-domain test suites** isolated from Flutter UI and Firestore:
+
+| Test Suite | Coverage Focus |
+| :--- | :--- |
+| `rbac_permissions_test.dart` | Role mapping (incl. legacy Arabic keys), Owner vs. Trainer matrices, financial isolation, permission key round-trips |
+| `salary_calculator_test.dart` | Net salary formula (`base + commission + bonuses - penalties`), zero-floor clamping, payment status transitions, remaining balance |
+| `commission_sync_logic_test.dart` | Custom due-day salary cycle boundaries (`getCycleRange`), duplicate commission detection, future-dated entry pruning |
+| `payroll_contract_filter_test.dart` | Contract start/end eligibility across payroll periods, fallback accumulation deduplication |
+| `attendance_late_engine_test.dart` | Shift grace-period boundaries, early/on-time/late minute computation, unconfigured shift handling |
+| `performance_scorer_test.dart` | Weighted `0–100` performance scoring, band classification, lateness/absence penalties, score clamping |
+| `trainer_migration_mapper_test.dart` | Legacy trainer contract-to-compensation-plan migration mapping |
+
+---
+
+## Staged Modules & Roadmap
+
+### Staged in Codebase *(queued for rollout)*
+- **Loyalty & Rewards Engine** — bonus-day rules for long subscriptions and consecutive renewals with eligible members queue.
+- **CSV / JSON Export & Backup Center** — previewable Excel-compatible CSV and JSON exports across members, trainers, payroll, and finance.
+- **Scheduled Financial Digests** — automated profit/revenue reminders ready to move to scheduled Cloud Functions for live server-side calculation.
+- **Recurring Expense Templates & Bulk WhatsApp Communication Center**.
+
+### Future Roadmap
+- Move FCM HTTP v1 push dispatch & scheduled digests to **Firebase Cloud Functions** so service account keys remain strictly server-side.
+- Add **multi-branch** gym management and cross-branch consolidated analytics.
+- Launch a dedicated **Member companion app** (digital QR pass, workout plans & online renewals).
+
+---
+
+## Contact
+
+<div align="center">
+
+**Built & Architected by [Ahmed Belal](https://github.com/AhmedBelal31)**  
+*Flutter Mobile Developer & Backend Developer (.NET)*
+
+<p>
+  <a href="https://ahmedbelal31.github.io/portfolio/">
+    <img src="https://img.shields.io/badge/Portfolio-Visit%20Site-141311?style=for-the-badge&logo=googlechrome&logoColor=FFD700" alt="Portfolio" />
+  </a>
+  <a href="https://www.linkedin.com/in/ahmedbelal31">
+    <img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
+  </a>
+  <a href="mailto:ahmedbelal1.exe@gmail.com">
+    <img src="https://img.shields.io/badge/Email-ahmedbelal1.exe%40gmail.com-C4532E?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
+  </a>
+</p>
+
+</div>
